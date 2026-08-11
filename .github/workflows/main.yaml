@@ -50,9 +50,8 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build \
-            -t dockerhubusername/reactproject:latest .
+          docker build -t ${{ secrets.DOCKER_USERNAME }}/reactproject:latest .
 
       - name: Push Docker image
         run: |
-          docker push dockerhubusername/reactproject:latest
+          docker push ${{ secrets.DOCKER_USERNAME }}/reactproject:latest
